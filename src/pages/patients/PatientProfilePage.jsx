@@ -61,6 +61,7 @@ import { subscribePatientProcedures } from "../../services/procedureService";
 import Dental3DViewer from "../visits/Dental3DViewer";
 
 import "./PatientProfilePage.css";
+import LabOrdersPanel from "./LabOrdersPanel";
 
 /* ======================================================
    CONSTANTS
@@ -1182,11 +1183,14 @@ export default function PatientProfilePage() {
 
             {activeTab ===
               "files" && (
-              <FilesTab
-                files={
-                  chart.medicalFiles
-                }
-              />
+              <>
+                <LabOrdersPanel
+                  key={clinicId + ":" + patientId}
+                  clinicId={clinicId}
+                  patientId={patientId}
+                />
+                <FilesTab files={chart.medicalFiles} />
+              </>
             )}
 
             {activeTab === "timeline" && (
